@@ -1,0 +1,38 @@
+<form method="post" action="{% url 'dashboard:login' %}" class="login-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+        <label for="username">
+            <i class="fas fa-user"></i>
+            Username
+        </label>
+        <input type="text" id="username" name="username" required
+               placeholder="Enter your username" 
+               value="{{ form.username.value|default_if_none:'' }}">
+        <div class="input-line"></div>
+    </div>
+
+    <div class="form-group">
+        <label for="password">
+            <i class="fas fa-lock"></i>
+            Password
+        </label>
+        <input type="password" id="password" name="password" required
+               placeholder="Enter your password">
+        <div class="input-line"></div>
+    </div>
+
+    <div class="form-options">
+        <label class="checkbox-container">
+            <input type="checkbox" name="remember">
+            <span class="checkmark"></span>
+            Remember me
+        </label>
+        <a href="#" class="forgot-password">Forgot Password?</a>
+    </div>
+
+    <button type="submit" class="btn-login">
+        <i class="fas fa-sign-in-alt"></i>
+        Sign In
+    </button>
+</form>

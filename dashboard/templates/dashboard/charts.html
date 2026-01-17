@@ -1,0 +1,87 @@
+{% extends "dashboard/base.html" %}
+{% load static %}
+{% block title %}Charts{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-between align-center mb-4">
+        <h1><i class="fas fa-chart-bar"></i> Charts</h1>
+    </div>
+
+    <div id="energy-usage-overview" class="mt-4">
+        <!-- Overview content -->
+        <div class="card">
+            <div class="card-header">
+                <h3><i class="fas fa-chart-bar"></i> Appliance Usage Overview</h3>
+            </div>
+            <div class="card-body" style="padding: 0.5rem;">
+                <canvas id="energyUsageChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const barCtx = document.getElementById('energyUsageChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: JSON.parse('{{ pie_labels|escapejs }}'),
+            datasets: [{
+                label: 'Appliance Usage (Hours)',
+                data: JSON.parse('{{ pie_data|escapejs }}'),
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.7)',
+                    'rgba(16, 185, 129, 0.7)',
+                    'rgba(245, 158, 11, 0.7)',
+                    'rgba(239, 68, 68, 0.7)',
+                    'rgba(139, 92, 246, 0.7)',
+                    'rgba(236, 72, 153, 0.7)',
+                    'rgba(99, 102, 241, 0.7)',
+                    'rgba(20, 184, 166, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(59, 130, 246, 1)',
+                    'rgba(16, 185, 129, 1)',
+                    'rgba(245, 158, 11, 1)',
+                    'rgba(239, 68, 68, 1)',
+                    'rgba(139, 92, 246, 1)',
+                    'rgba(236, 72, 153, 1)',
+                    'rgba(99, 102, 241, 1)',
+                    'rgba(20, 184, 166, 1)'
+                ],
+                borderWidth: 1,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Hours Used'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Appliances'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false,
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ' + context.parsed + ' hours';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
